@@ -7,7 +7,7 @@ const fromQuery = () => {
   }
 }
 
-export const API_BASE = (fromQuery() ||'https://majidali90121--ml-car-price-api-fastapi-app.us-east.modal.run').replace(/\/$/, '')
+export const API_BASE = ('https://majidali90121--ml-car-price-api-fastapi-app.us-east.modal.run' || fromQuery() ).replace(/\/$/, '')
 
 export async function predictRemote(payload, signal) {
   const res = await fetch(`${API_BASE}/predict`, {
