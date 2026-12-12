@@ -15,6 +15,7 @@ export async function predictRemote(payload, signal) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     signal,
+    credentials:'include',
   })
   if (!res.ok) throw new Error(`API ${res.status}`)
   const json = await res.json()
